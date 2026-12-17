@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-17T16:02:51.843225+00:00",
+  "generated_at_utc": "2026-12-17T16:06:02.729495+00:00",
   "latest_collection_run": {
     "blocked_task_count": 0,
     "code_revision": "88569439564a2c730da9e85e79d811b8bf0147db",
     "completed_task_count": 13,
-    "created_at": "2026-12-17T16:02:43.377Z",
+    "created_at": "2026-12-17T16:06:00.408Z",
     "failed_task_count": 0,
-    "run_id": "public-run-50095569534",
+    "run_id": "public-run-50096035095",
     "status": "COMPLETED",
     "task_count": 13,
     "workflow_id": "tw_daily_collection_research"
