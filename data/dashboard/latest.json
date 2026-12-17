@@ -1,25 +1,36 @@
 {
-  "generated_at_utc": "2026-12-17T01:21:59.256505+00:00",
+  "generated_at_utc": "2026-12-17T01:30:23.641614+00:00",
   "latest_collection_run": {
     "blocked_task_count": 3,
-    "code_revision": "c3527fa256f96cf99866dd64220ec9bcb92dabb1",
-    "completed_task_count": 8,
-    "created_at": "2026-12-17T01:21:56.528Z",
-    "failed_task_count": 4,
-    "run_id": "github-49949836515",
+    "code_revision": "2a12d9d0f515f47b3fefe53db3b64ef29b433a4e",
+    "completed_task_count": 10,
+    "created_at": "2026-12-17T01:30:20.637Z",
+    "failed_task_count": 2,
+    "run_id": "github-49951020065",
     "status": "FAILED",
     "task_count": 15,
     "workflow_id": "tw_daily_collection_research"
   },
   "live_execution_authorized": false,
   "market_data": {
-    "adjustment_statuses": [],
-    "latest_trade_date": null,
-    "market_breakdown": {},
-    "row_count": 0,
-    "security_count": 0,
-    "source_ids": [],
-    "trading_day_count": 0,
+    "adjustment_statuses": [
+      "UNADJUSTED_RAW_PRICE"
+    ],
+    "latest_trade_date": "2026-12-16",
+    "market_breakdown": {
+      "TWSE": {
+        "latest_trade_date": "2026-12-16",
+        "row_count": 1400,
+        "security_count": 1400,
+        "trading_day_count": 1
+      }
+    },
+    "row_count": 1400,
+    "security_count": 1400,
+    "source_ids": [
+      "twse_daily_closes"
+    ],
+    "trading_day_count": 1,
     "training_blockers": [
       "corporate_action_adjustment_and_point_in_time_research_panel_not_yet_verified"
     ],
@@ -30,10 +41,11 @@
   "research_reports": {
     "latest_as_of": "2026-12-17T23:59:59+08:00",
     "report_type_counts": {
-      "data_readiness": 1
+      "data_readiness": 1,
+      "universe_lifecycle_audit": 1
     },
-    "verified_report_count": 1
+    "verified_report_count": 2
   },
   "schema_version": "1.0.0",
-  "status": "no_market_data"
+  "status": "data_available"
 }
