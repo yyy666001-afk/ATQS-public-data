@@ -30,6 +30,15 @@ jobs:
       - name: Check out public data-feed repository
         uses: actions/checkout@v4
 
+      - name: Validate private repository token
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${ATQS_PRIVATE_REPO_TOKEN:-}" ]; then
+            echo "Missing ATQS_PRIVATE_REPO_TOKEN secret. Add a fine-grained PAT with Contents: Read and write on yyy666001-afk/ATQS." >&2
+            exit 1
+          fi
+
       - name: Check out private ATQS source
         id: private
         uses: actions/checkout@v4
