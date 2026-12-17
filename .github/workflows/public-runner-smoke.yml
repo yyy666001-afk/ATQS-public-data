@@ -1,6 +1,6 @@
 name: Public runner smoke test
 
-on:
+"on":
   push:
     branches:
       - main

@@ -1,6 +1,6 @@
 name: ATQS private research on free public runner
 
-on:
+"on":
   workflow_dispatch:
     inputs:
       trading_date:
