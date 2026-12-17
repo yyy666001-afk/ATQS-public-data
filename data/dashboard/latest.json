@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-17T15:55:41.499025+00:00",
+  "generated_at_utc": "2026-12-17T16:02:51.843225+00:00",
   "latest_collection_run": {
-    "blocked_task_count": 2,
-    "code_revision": "6b16a2b6b832d50d2d8d3042e06817cda2f2bc18",
-    "completed_task_count": 10,
-    "created_at": "2026-12-17T15:55:38.589Z",
-    "failed_task_count": 1,
-    "run_id": "public-run-50094322300",
-    "status": "FAILED",
+    "blocked_task_count": 0,
+    "code_revision": "88569439564a2c730da9e85e79d811b8bf0147db",
+    "completed_task_count": 13,
+    "created_at": "2026-12-17T16:02:43.377Z",
+    "failed_task_count": 0,
+    "run_id": "public-run-50095569534",
+    "status": "COMPLETED",
     "task_count": 13,
     "workflow_id": "tw_daily_collection_research"
   },
@@ -43,14 +43,15 @@
     ],
     "training_eligible": false
   },
-  "requested_trading_date": "2026-12-17",
+  "requested_trading_date": "2026-12-18",
   "research_policy": "research_only_no_broker_api_no_live_execution",
   "research_reports": {
-    "latest_as_of": "2026-12-17T23:59:59+08:00",
+    "latest_as_of": "2026-12-18T23:59:59+08:00",
     "report_type_counts": {
-      "data_readiness": 1
+      "data_readiness": 1,
+      "universe_lifecycle_audit": 1
     },
-    "verified_report_count": 1
+    "verified_report_count": 2
   },
   "schema_version": "1.0.0",
   "status": "data_available"
