@@ -23,7 +23,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      ATQS_PRIVATE_REPO_TOKEN: ${{ secrets.ATQS_PRIVATE_REPO_TOKEN }}
       ATQS_ARTIFACT_ROOT: data/artifacts
       ATQS_MODEL_MEMORY_DATABASE: data/state/model-registry.sqlite3.memory.sqlite3
     steps:
@@ -31,6 +30,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Validate private repository token
+        env:
+          ATQS_PRIVATE_REPO_TOKEN: ${{ secrets.ATQS_PRIVATE_REPO_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -77,6 +78,8 @@ jobs:
 
       - name: Restore checksum-verified private ATQS state
         id: durable_state
+        env:
+          ATQS_PRIVATE_REPO_TOKEN: ${{ secrets.ATQS_PRIVATE_REPO_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -117,6 +120,8 @@ jobs:
 
       - name: Persist private ATQS state
         if: always() && steps.trading_date.outputs.day != ''
+        env:
+          ATQS_PRIVATE_REPO_TOKEN: ${{ secrets.ATQS_PRIVATE_REPO_TOKEN }}
         shell: bash
         env:
           TRADING_DATE: ${{ steps.trading_date.outputs.day }}
