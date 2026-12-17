@@ -142,35 +142,45 @@ jobs:
           REMOTE="https://github.com/yyy666001-afk/ATQS.git"
           STATE_REPO="$(mktemp -d)"
           trap 'rm -rf "$STATE_REPO"' EXIT
-          if git -c http.extraheader="$AUTH_HEADER" ls-remote --exit-code --heads "$REMOTE" refs/heads/atqs-state >/dev/null 2>&1; then
-            git -c http.extraheader="$AUTH_HEADER" clone --quiet --depth 1 --branch atqs-state "$REMOTE" "$STATE_REPO"
-          else
-            git init --quiet "$STATE_REPO"
-            git -C "$STATE_REPO" checkout --quiet --orphan atqs-state
-            git -C "$STATE_REPO" remote add origin "$REMOTE"
-          fi
-          for item in data/raw data/normalized data/archive data/state data/artifacts data/research_artifacts reports; do
-            if [ -e "atqs/$item" ]; then
-              mkdir -p "$STATE_REPO/$(dirname "$item")"
-              rm -rf "${STATE_REPO:?}/$item"
-              cp -a "atqs/$item" "$STATE_REPO/$(dirname "$item")/"
+          for attempt in 1 2 3; do
+            rm -rf "$STATE_REPO"
+            if git -c http.extraheader="$AUTH_HEADER" ls-remote --exit-code --heads "$REMOTE" refs/heads/atqs-state >/dev/null 2>&1; then
+              git -c http.extraheader="$AUTH_HEADER" clone --quiet --depth 1 --branch atqs-state "$REMOTE" "$STATE_REPO"
+            else
+              mkdir -p "$STATE_REPO"
+              git -C "$STATE_REPO" init --quiet
+              git -C "$STATE_REPO" checkout --quiet --orphan atqs-state
+              git -C "$STATE_REPO" remote add origin "$REMOTE"
             fi
+            for item in data/raw data/normalized data/archive data/state data/artifacts data/research_artifacts reports; do
+              if [ -e "atqs/$item" ]; then
+                mkdir -p "$STATE_REPO/$(dirname "$item")"
+                rm -rf "${STATE_REPO:?}/$item"
+                cp -a "atqs/$item" "$STATE_REPO/$(dirname "$item")/"
+              fi
+            done
+            (cd atqs && python -m atqs.durable_state create \
+              --root "$STATE_REPO" \
+              --trading-date "$TRADING_DATE" \
+              --code-revision "$ATQS_CODE_REVISION" \
+              --run-id "$GITHUB_RUN_ID")
+            git -C "$STATE_REPO" config user.name "github-actions[bot]"
+            git -C "$STATE_REPO" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git -C "$STATE_REPO" add -A
+            if git -C "$STATE_REPO" diff --cached --quiet; then
+              echo "Private ATQS state is unchanged; existing durable state is current."
+              exit 0
+            fi
+            git -C "$STATE_REPO" commit -m "Persist ATQS research state $TRADING_DATE"
+            if git -c http.extraheader="$AUTH_HEADER" -C "$STATE_REPO" push origin HEAD:atqs-state; then
+              echo "Private ATQS state persisted successfully on attempt $attempt."
+              exit 0
+            fi
+            echo "State branch changed during push; refreshing remote and retrying ($attempt/3)." >&2
+            sleep "$attempt"
           done
-          (cd atqs && python -m atqs.durable_state create \
-            --root "$STATE_REPO" \
-            --trading-date "$TRADING_DATE" \
-            --code-revision "$ATQS_CODE_REVISION" \
-            --run-id "$GITHUB_RUN_ID")
-          git -C "$STATE_REPO" config user.name "github-actions[bot]"
-          git -C "$STATE_REPO" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "$STATE_REPO" add -A
-          if git -C "$STATE_REPO" diff --cached --quiet; then
-            echo "Private ATQS state is unchanged."
-            exit 0
-          fi
-          git -C "$STATE_REPO" commit -m "Persist ATQS research state $TRADING_DATE"
-          git -c http.extraheader="$AUTH_HEADER" -C "$STATE_REPO" push origin HEAD:atqs-state
-
+          echo "Could not persist private ATQS state after 3 attempts." >&2
+          exit 1
       - name: Build public-safe dashboard snapshot
         if: always() && steps.trading_date.outputs.day != ''
         working-directory: atqs
@@ -188,14 +198,28 @@ jobs:
             echo "No dashboard snapshot was generated; nothing will be published." >&2
             exit 1
           fi
-          mkdir -p data/dashboard
-          cp atqs/data/dashboard/latest.json data/dashboard/latest.json
+          SNAPSHOT="$(mktemp)"
+          trap 'rm -f "$SNAPSHOT"' EXIT
+          cp atqs/data/dashboard/latest.json "$SNAPSHOT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/dashboard/latest.json
-          if git diff --cached --quiet; then
-            echo "Public dashboard snapshot is unchanged."
-            exit 0
-          fi
-          git commit -m "Publish ATQS dashboard snapshot ${{ steps.trading_date.outputs.day }}"
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p data/dashboard
+            cp "$SNAPSHOT" data/dashboard/latest.json
+            git add data/dashboard/latest.json
+            if git diff --cached --quiet; then
+              echo "Public dashboard snapshot is unchanged."
+              exit 0
+            fi
+            git commit -m "Publish ATQS dashboard snapshot ${{ steps.trading_date.outputs.day }}"
+            if git push origin HEAD:main; then
+              echo "Public dashboard snapshot published successfully on attempt $attempt."
+              exit 0
+            fi
+            echo "Public main changed during push; refreshing and retrying ($attempt/3)." >&2
+            sleep "$attempt"
+          done
+          echo "Could not publish dashboard snapshot after 3 attempts." >&2
+          exit 1
