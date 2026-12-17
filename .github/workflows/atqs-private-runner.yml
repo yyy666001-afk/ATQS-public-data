@@ -122,10 +122,9 @@ jobs:
         if: always() && steps.trading_date.outputs.day != ''
         env:
           ATQS_PRIVATE_REPO_TOKEN: ${{ secrets.ATQS_PRIVATE_REPO_TOKEN }}
-        shell: bash
-        env:
           TRADING_DATE: ${{ steps.trading_date.outputs.day }}
           ATQS_CODE_REVISION: ${{ steps.private.outputs.commit }}
+        shell: bash
         run: |
           set -euo pipefail
           if [ ! -f atqs/data/state/workflow-runs.sqlite3 ]; then
@@ -153,7 +152,7 @@ jobs:
           for item in data/raw data/normalized data/archive data/state data/artifacts data/research_artifacts reports; do
             if [ -e "atqs/$item" ]; then
               mkdir -p "$STATE_REPO/$(dirname "$item")"
-              rm -rf "$STATE_REPO/$item"
+              rm -rf "${STATE_REPO:?}/$item"
               cp -a "atqs/$item" "$STATE_REPO/$(dirname "$item")/"
             fi
           done
