@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2026-12-17T01:39:17.875925+00:00",
+  "generated_at_utc": "2026-12-17T15:55:41.499025+00:00",
   "latest_collection_run": {
-    "blocked_task_count": 1,
-    "code_revision": "879d4b0566bb06fe7aee836a7b365ed4575c7c05",
-    "completed_task_count": 13,
-    "created_at": "2026-12-17T01:39:13.892Z",
+    "blocked_task_count": 2,
+    "code_revision": "6b16a2b6b832d50d2d8d3042e06817cda2f2bc18",
+    "completed_task_count": 10,
+    "created_at": "2026-12-17T15:55:38.589Z",
     "failed_task_count": 1,
-    "run_id": "github-49952117738",
+    "run_id": "public-run-50094322300",
     "status": "FAILED",
-    "task_count": 15,
+    "task_count": 13,
     "workflow_id": "tw_daily_collection_research"
   },
   "live_execution_authorized": false,
@@ -16,12 +16,12 @@
     "adjustment_statuses": [
       "UNADJUSTED_RAW_PRICE"
     ],
-    "latest_trade_date": "2026-12-16",
+    "latest_trade_date": "2026-12-17",
     "market_breakdown": {
       "TPEX": {
-        "latest_trade_date": "2026-12-16",
-        "row_count": 13766,
-        "security_count": 13766,
+        "latest_trade_date": "2026-12-17",
+        "row_count": 13771,
+        "security_count": 13771,
         "trading_day_count": 1
       },
       "TWSE": {
@@ -31,13 +31,13 @@
         "trading_day_count": 1
       }
     },
-    "row_count": 15166,
-    "security_count": 15166,
+    "row_count": 15171,
+    "security_count": 15171,
     "source_ids": [
       "tpex_daily_closes",
       "twse_daily_closes"
     ],
-    "trading_day_count": 1,
+    "trading_day_count": 2,
     "training_blockers": [
       "corporate_action_adjustment_and_point_in_time_research_panel_not_yet_verified"
     ],
@@ -48,10 +48,9 @@
   "research_reports": {
     "latest_as_of": "2026-12-17T23:59:59+08:00",
     "report_type_counts": {
-      "data_readiness": 1,
-      "universe_lifecycle_audit": 1
+      "data_readiness": 1
     },
-    "verified_report_count": 2
+    "verified_report_count": 1
   },
   "schema_version": "1.0.0",
   "status": "data_available"
