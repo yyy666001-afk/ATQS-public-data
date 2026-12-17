@@ -10,6 +10,10 @@ name: ATQS private research on free public runner
   schedule:
     # 15:30 Taiwan time, weekdays (GitHub cron is UTC).
     - cron: "30 7 * * 1-5"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/atqs-private-runner.yml
 
 permissions:
   contents: write
