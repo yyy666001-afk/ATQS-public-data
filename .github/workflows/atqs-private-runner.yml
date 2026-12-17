@@ -148,13 +148,10 @@ jobs:
           trap 'rm -rf "$STATE_REPO"' EXIT
           for attempt in 1 2 3; do
             rm -rf "$STATE_REPO"
-            if git -c http.extraheader="$AUTH_HEADER" ls-remote --exit-code --heads "$REMOTE" refs/heads/atqs-state >/dev/null 2>&1; then
-              git -c http.extraheader="$AUTH_HEADER" clone --quiet --depth 1 --branch atqs-state "$REMOTE" "$STATE_REPO"
-            else
-              mkdir -p "$STATE_REPO"
-              git -C "$STATE_REPO" init --quiet
-              git -C "$STATE_REPO" checkout --quiet --orphan atqs-state
-              git -C "$STATE_REPO" remote add origin "$REMOTE"
+            git -c http.extraheader="$AUTH_HEADER" clone --quiet --depth 1 --branch atqs-state "$REMOTE" "$STATE_REPO"
+            if [ ! -f "$STATE_REPO/state-manifest.json" ]; then
+              echo "Existing private state branch has no checksum manifest; refusing to overwrite it." >&2
+              exit 1
             fi
             for item in data/raw data/normalized data/archive data/state data/artifacts data/research_artifacts reports; do
               if [ -e "atqs/$item" ]; then
