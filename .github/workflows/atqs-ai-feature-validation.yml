@@ -1,4 +1,5 @@
-name: Validate ATQS multi-AI feature branch\n# Runs lint and tests against the isolated private feature branch.
+name: Validate ATQS multi-AI feature branch
+# Isolated lint and test run for the private ATQS feature branch.\n# Runs lint and tests against the isolated private feature branch.
 
 on:
   push:
