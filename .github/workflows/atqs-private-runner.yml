@@ -8,7 +8,7 @@ name: ATQS private research on free public runner
         required: false
         type: string
   schedule:
-    # 15:30 Taiwan time, weekdays (GitHub cron is UTC).
+    # 15:30 Taiwan time, weekdays (GitHub cron is UTC). Manual validation run requested 2026-12-21.
     - cron: "30 7 * * 1-5"
   push:
     branches: [main]
