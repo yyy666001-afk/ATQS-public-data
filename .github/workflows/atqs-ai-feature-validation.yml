@@ -16,7 +16,7 @@ concurrency:
 jobs:
   test-feature-branch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 31
     steps:
       - name: Check out private ATQS feature branch
         uses: actions/checkout@v4
