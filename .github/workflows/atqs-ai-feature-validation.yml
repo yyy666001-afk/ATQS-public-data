@@ -41,7 +41,8 @@ jobs:
         working-directory: atqs
         run: ruff check src/atqs/ai_collaboration.py tests/test_ai_collaboration.py
 
-      # Keep this focused gate independent from unrelated baseline-suite failures.\n      - name: Test AI collaboration module
+      # Keep this focused gate independent from unrelated baseline-suite failures.
+      - name: Test AI collaboration module
         working-directory: atqs
         run: pytest -q tests/test_ai_collaboration.py
 
