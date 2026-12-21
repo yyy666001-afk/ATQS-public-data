@@ -1,0 +1,50 @@
+name: Validate ATQS multi-AI feature branch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/atqs-ai-feature-validation.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atqs-ai-feature-validation
+  cancel-in-progress: false
+
+jobs:
+  test-feature-branch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out private ATQS feature branch
+        uses: actions/checkout@v4
+        with:
+          repository: yyy666001-afk/ATQS
+          ref: feat/ai-provider-foundation
+          token: ${{ secrets.ATQS_PRIVATE_REPO_TOKEN }}
+          path: atqs
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: atqs/pyproject.toml
+
+      - name: Install ATQS and test dependencies
+        working-directory: atqs
+        run: python -m pip install -e ".[dev]"
+
+      - name: Lint
+        working-directory: atqs
+        run: ruff check src tests
+
+      - name: Test AI collaboration module
+        working-directory: atqs
+        run: pytest -q tests/test_ai_collaboration.py
+
+      - name: Test complete suite
+        working-directory: atqs
+        run: pytest -q
