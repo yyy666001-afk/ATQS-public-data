@@ -40,7 +40,7 @@ jobs:
 
       - name: Lint AI collaboration files
         working-directory: atqs
-        run: ruff check src/atqs/ai_collaboration.py tests/test_ai_collaboration.py
+        run: ruff check src/atqs/ai_collaboration.py src/atqs/ai_collaboration_cli.py tests/test_ai_collaboration.py
 
       - name: Test AI collaboration module
         working-directory: atqs
