@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-25T15:02:41.752724+00:00",
+  "generated_at_utc": "2026-12-28T18:04:11.423039+00:00",
   "latest_collection_run": {
     "blocked_task_count": 0,
     "code_revision": "464c065b7a4226cd6f67004f4563c2ba315dca6c",
     "completed_task_count": 15,
-    "created_at": "2026-12-25T15:02:38.247Z",
+    "created_at": "2026-12-28T18:04:05.995Z",
     "failed_task_count": 0,
-    "run_id": "public-run-51803749794",
+    "run_id": "public-run-52353749224",
     "status": "COMPLETED",
     "task_count": 15,
     "workflow_id": "tw_daily_collection_research"
@@ -16,12 +16,12 @@
     "adjustment_statuses": [
       "UNADJUSTED_RAW_PRICE"
     ],
-    "latest_trade_date": "2026-12-24",
+    "latest_trade_date": "2026-12-28",
     "market_breakdown": {
       "TPEX": {
-        "latest_trade_date": "2026-12-24",
-        "row_count": 13776,
-        "security_count": 13776,
+        "latest_trade_date": "2026-12-28",
+        "row_count": 13797,
+        "security_count": 13797,
         "trading_day_count": 1
       },
       "TWSE": {
@@ -31,22 +31,22 @@
         "trading_day_count": 1
       }
     },
-    "row_count": 15182,
-    "security_count": 15182,
+    "row_count": 15203,
+    "security_count": 15203,
     "source_ids": [
       "tpex_daily_closes",
       "twse_daily_closes"
     ],
-    "trading_day_count": 1,
+    "trading_day_count": 2,
     "training_blockers": [
       "corporate_action_adjustment_and_point_in_time_research_panel_not_yet_verified"
     ],
     "training_eligible": false
   },
-  "requested_trading_date": "2026-12-25",
+  "requested_trading_date": "2026-12-29",
   "research_policy": "research_only_no_broker_api_no_live_execution",
   "research_reports": {
-    "latest_as_of": "2026-12-25T23:59:59+08:00",
+    "latest_as_of": "2026-12-29T23:59:59+08:00",
     "report_type_counts": {
       "data_readiness": 1,
       "universe_lifecycle_audit": 1
