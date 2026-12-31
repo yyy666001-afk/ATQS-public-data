@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-30T15:28:11.205204+00:00",
+  "generated_at_utc": "2026-12-31T15:37:59.772887+00:00",
   "latest_collection_run": {
-    "blocked_task_count": 2,
-    "code_revision": "e771c75bb458d52f25d36eb803fbcf8884a7e05c",
-    "completed_task_count": 12,
-    "created_at": "2026-12-30T15:28:07.595Z",
-    "failed_task_count": 1,
-    "run_id": "public-run-52780700830",
-    "status": "FAILED",
+    "blocked_task_count": 0,
+    "code_revision": "b35d8b9e64fdff70663954443961f8ad844ae1f9",
+    "completed_task_count": 15,
+    "created_at": "2026-12-31T15:37:57.010Z",
+    "failed_task_count": 0,
+    "run_id": "public-run-52991976366",
+    "status": "COMPLETED",
     "task_count": 15,
     "workflow_id": "tw_daily_collection_research"
   },
@@ -16,23 +16,23 @@
     "adjustment_statuses": [
       "UNADJUSTED_RAW_PRICE"
     ],
-    "latest_trade_date": "2026-12-30",
+    "latest_trade_date": "2026-12-31",
     "market_breakdown": {
       "TPEX": {
-        "latest_trade_date": "2026-12-30",
-        "row_count": 13862,
-        "security_count": 13862,
+        "latest_trade_date": "2026-12-31",
+        "row_count": 13731,
+        "security_count": 13731,
         "trading_day_count": 1
       },
       "TWSE": {
-        "latest_trade_date": "2026-12-29",
+        "latest_trade_date": "2026-12-30",
         "row_count": 1406,
         "security_count": 1406,
         "trading_day_count": 1
       }
     },
-    "row_count": 15268,
-    "security_count": 15268,
+    "row_count": 15137,
+    "security_count": 15137,
     "source_ids": [
       "tpex_daily_closes",
       "twse_daily_closes"
@@ -43,14 +43,15 @@
     ],
     "training_eligible": false
   },
-  "requested_trading_date": "2026-12-30",
+  "requested_trading_date": "2026-12-31",
   "research_policy": "research_only_no_broker_api_no_live_execution",
   "research_reports": {
-    "latest_as_of": "2026-12-30T23:59:59+08:00",
+    "latest_as_of": "2026-12-31T23:59:59+08:00",
     "report_type_counts": {
-      "data_readiness": 1
+      "data_readiness": 1,
+      "universe_lifecycle_audit": 1
     },
-    "verified_report_count": 1
+    "verified_report_count": 2
   },
   "schema_version": "1.0.0",
   "status": "data_available"
